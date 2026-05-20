@@ -1,51 +1,32 @@
-# v1King · FinanceFlow
+# 💳 CardFlow: Advanced Credit Card & Installment Tracker
 
-Centro de control de tesorería personal — arqueo de cuentas, gastos fijos, tarjetas de crédito y categorías.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-**Stack:** Vite + React 19 + TypeScript · Tailwind disponible · Lucide · Datos en `localStorage`.
+CardFlow es una aplicación web independiente (SPA) especializada exclusivamente en el seguimiento exhaustivo de consumos con tarjetas de crédito, previsión de deudas y conciliación de resúmenes bancarios.
 
----
+> **💡 Contexto de Microservicios:** CardFlow nació como un "spin-off" del proyecto [FinanceFlow](URL_DE_TU_REPO_FINANCEFLOW). Al notar que la lógica del cálculo de cuotas y previsiones a futuro requería su propio espacio vital, decidí separar los dominios para evitar el acoplamiento y escalar ambas aplicaciones de forma segura e independiente.
 
-## Marca
+## 🚀 Características Principales (Features)
 
-| Token        | Valor       | Uso                                |
-| ------------ | ----------- | ---------------------------------- |
-| `--ink-2`    | `#1A1A1A`   | Primario / fondos en dark          |
-| `--parchment`| `#F5F1E8`   | Texto sobre dark / fondo en light  |
-| `--crimson`  | `#C41E3A`   | Acento, acciones, riesgo           |
-| `--gilt`     | `#D4AF37`   | Confirmado, "cobrado", positivo    |
+* **Dashboard Multi-Tarjeta:** Gestión en paralelo de hasta 4 tarjetas de crédito independientes, cada una con su propio entorno y cálculos aislados (evitando el colapso visual en grillas de 1 columna).
+* **Inteligencia Financiera (Forecasting):** Sistema que detecta automáticamente gastos de pago único y visualiza el estado de las cuotas. Genera un "Arqueo de Previsión" que calcula la deuda inicial del mes siguiente.
+* **Conciliación Bancaria ("Tildeo"):** Propiedad reactiva de conciliación (`isReconciled`) que permite marcar mediante un checkbox cada movimiento validado frente al resumen oficial del banco.
+* **Categorización Estricta:** Integración de un CRUD de configuración de categorías para segmentar el tipo de consumo.
+* **Cambio de Mes Inteligente:** Botón de cierre de ciclo que depura automáticamente las cuotas finalizadas, incrementa el número de las cuotas activas y prepara el entorno para el siguiente resumen sin perder datos históricos.
+* **Exportación CSV:** Backup local de todos los consumos exportables a formato compatible con Google Sheets / Excel.
 
-Tipografías: **Space Grotesk** (display) · **Inter** (cuerpo) · **JetBrains Mono** (cifras).
-Radii máximo: `4px`. Dark-mode first.
+## 🛠️ Stack Tecnológico
 
----
+* **Core:** React.js + TypeScript.
+* **Herramientas de Construcción:** Vite.
+* **Estilos y UI:** Tailwind CSS v3, diseño responsivo, Dark Mode enfocado en Fintech.
+* **Persistencia:** Browser `localStorage` (sin dependencias externas).
 
-## Desarrollo
+## ⚙️ Instalación y Uso Local
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # bundle a dist/
-npm run preview    # servir dist/
-```
-
-> En desarrollo local, si querés evitar el `base` de Pages, ejecutá:
-> `VITE_BASE=/ npm run dev`
-
----
-
-## Despliegue en GitHub Pages
-
-El workflow `.github/workflows/deploy.yml` se dispara con cada push a `main`:
-
-1. En el repo, **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Hacé push a `main`. El workflow corre `npm run build` con `VITE_BASE=/v1king-FinanceFlow/` y publica `dist/`.
-3. La app queda en `https://kueros.github.io/v1king-FinanceFlow/`.
-
-Para un dominio custom: setear el CNAME en `public/CNAME` y cambiar `VITE_BASE` a `/` en el workflow.
-
----
-
-## Datos
-
-Todo se guarda local en `localStorage` bajo la key `financeflow_v3`. El botón **Cambio de Mes** genera un resguardo JSON automático antes de reciclar el período.
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/tu-usuario/cardflow.git](https://github.com/tu-usuario/cardflow.git)
