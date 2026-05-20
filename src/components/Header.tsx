@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { TrendingUp, Upload, Download, CalendarDays } from 'lucide-react';
 
 const TABS = [
-  { id: 'dashboard', label: 'Arqueo',   sub: 'Treasury' },
   { id: 'cards',     label: 'Tarjetas', sub: 'Credit'   },
   { id: 'config',    label: 'Config',   sub: 'Taxonomy' },
 ] as const;
@@ -19,10 +18,10 @@ function Brandmark() {
       </div>
       <div className="brand-rule" />
       <div className="brand-product">
-        <div className="brand-title">FinanceFlow</div>
+        <div className="brand-title">CardFlow</div>
         <div className="brand-sub">
           <span className="live-dot" />
-          Núcleo · Personal Treasury
+          Núcleo · Credit Cards
         </div>
       </div>
       <style>{`

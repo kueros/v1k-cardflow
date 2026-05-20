@@ -20,7 +20,7 @@ function CardSection({ card, categories, idx, total, onName, onAdd, onUpdate, on
     a + (parseInt(e.currentInstallment) < parseInt(e.totalInstallments) ? (parseFloat(e.amount) || 0) : 0), 0);
   const confirmed = card.expenses.filter(e => e.isConfirmed).reduce((a, e) => a + (parseFloat(e.amount) || 0), 0);
   const catColor = (n: string) => categories.find(c => c.nombre === n)?.color || '#888';
-  const cols = '44px 70px 1.8fr 1.1fr 60px 60px 1.2fr 90px';
+  const cols = '44px 70px 1.8fr 1.1fr 60px 60px 1.2fr 80px 100px';
 
   return (
     <section className="cardx">
@@ -65,7 +65,8 @@ function CardSection({ card, categories, idx, total, onName, onAdd, onUpdate, on
           <div className="t-center">Cuota</div>
           <div className="t-center">De</div>
           <div className="t-right">Monto ARS</div>
-          <div className="t-right">Estado</div>
+          <div className="t-center">Confirmado</div>
+          <div className="t-center">Conciliado</div>
         </div>
 
         {card.expenses.length === 0 ? (
@@ -117,11 +118,18 @@ function CardSection({ card, categories, idx, total, onName, onAdd, onUpdate, on
                   placeholder="0"
                   style={isLast ? { color: 'var(--positive)' } : undefined} />
               </div>
-              <div className="t-right" style={{ display: 'flex', justifyContent: 'flex-end', gap: 6, alignItems: 'center' }}>
+              <div className="t-center" style={{ display: 'flex', justifyContent: 'center', gap: 6, alignItems: 'center' }}>
                 <span className={'check ' + (exp.isConfirmed ? 'on' : '')}
                   onClick={() => onUpdate(card.id, exp.id, 'isConfirmed', !exp.isConfirmed)}
                   title={exp.isConfirmed ? 'Confirmado' : 'Pendiente'}>
                   {exp.isConfirmed ? <Check size={11} strokeWidth={2.5} /> : null}
+                </span>
+              </div>
+              <div className="t-center" style={{ display: 'flex', justifyContent: 'center', gap: 6, alignItems: 'center' }}>
+                <span className={'check ' + (exp.isReconciled ? 'on' : '')}
+                  onClick={() => onUpdate(card.id, exp.id, 'isReconciled', !exp.isReconciled)}
+                  title={exp.isReconciled ? 'Conciliado' : 'No conciliado'}>
+                  {exp.isReconciled ? <Check size={11} strokeWidth={2.5} /> : null}
                 </span>
                 <button className="ibtn danger" onClick={() => onRemove(card.id, exp.id)}>
                   <Trash2 size={14} strokeWidth={1.75} />

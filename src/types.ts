@@ -35,6 +35,7 @@ export interface CreditCardCharge {
   totalInstallments: string;
   amount: string;
   isConfirmed: boolean;
+  isReconciled: boolean;
 }
 
 export interface CreditCard {
